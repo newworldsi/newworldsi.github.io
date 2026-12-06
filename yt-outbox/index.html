@@ -1851,7 +1851,7 @@ document.querySelectorAll('button[data-copy]').forEach(function (b) {
     return t ? t.textContent.trim() : '';
   }
   function numOf(card) {
-    var m = tagText(card).match(/Y(\d+)/);
+    var m = tagText(card).match(/(?:Y|EIN-)(\d+)/);
     return m ? parseInt(m[1], 10) : null;
   }
   function titleOf(card) {
@@ -1892,7 +1892,7 @@ document.querySelectorAll('button[data-copy]').forEach(function (b) {
   function buildTable() {
     var rows = domCards().map(function (c) {
       var n = numOf(c);
-      var label = n === null ? tagText(c) : 'Y' + ('00' + n).slice(-3);
+      var label = n === null ? tagText(c) : (tagText(c).indexOf('EIN-') === 0 ? tagText(c) : 'Y' + ('00' + n).slice(-3));
       var href = videoOf(c);
       var link = href ? '<a href="' + href + '" download>視頻</a>' : '';
       return '<tr><td>' + label + '</td><td>' + titleOf(c).replace(/</g, '&lt;') + '</td><td>' + statusOf(c) + '</td><td>' + descOf(c).replace(/</g, '&lt;') + '</td><td>' + tagsOf(c).replace(/</g, '&lt;') + '</td><td>' + link + '</td></tr>';
